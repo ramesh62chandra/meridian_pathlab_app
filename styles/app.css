@@ -1,0 +1,105 @@
+body, button, input, select, textarea, table, th, td { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+body { background-color: #FFFBF7; color: #1C1917; font-size: 14px; line-height: 1.5; }
+h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing: -0.02em; }
+
+/* Friendly Hover Tooltip Badge (.oh-tip) */
+.oh-tip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #FFEDD5;
+  color: #C2410C;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: help;
+  vertical-align: middle;
+  margin-left: 4px;
+  border: 1px solid #FED7AA;
+  flex-shrink: 0;
+}
+.oh-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background-color: #1C1917;
+  color: #FFFBF7;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 80;
+}
+.oh-tip:hover::after, .oh-tip:focus::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.fade-in { animation: fadeIn 0.2s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Orange Health–inspired warm coral-orange primary accents & soft tactile cards */
+.bg-teal-600 { background-color: #EA580C !important; }
+.hover\:bg-teal-700:hover { background-color: #C2410C !important; }
+.bg-teal-50 { background-color: #FFF7ED !important; }
+.bg-teal-50\/70 { background-color: rgba(255, 247, 237, 0.8) !important; }
+.bg-teal-50\/60 { background-color: rgba(255, 247, 237, 0.7) !important; }
+.bg-teal-50\/40 { background-color: rgba(255, 247, 237, 0.5) !important; }
+.text-teal-700, .text-teal-800 { color: #C2410C !important; }
+.text-teal-950, .text-teal-900 { color: #7C2D12 !important; }
+.border-teal-200 { border-color: #FED7AA !important; }
+.border-teal-700 { border-color: #EA580C !important; }
+.border-l-teal-600 { border-left-color: #EA580C !important; }
+.focus\:ring-teal-500:focus { --tw-ring-color: rgba(234, 88, 12, 0.35) !important; }
+.hover\:border-teal-500:hover, .hover\:border-teal-400:hover { border-color: #FB923C !important; }
+
+.oh-card {
+  background: #FFFFFF;
+  border: 1px solid #F1E7DC;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.oh-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(234, 88, 12, 0.14);
+  border-color: #FDBA74;
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  .print-active-target, .print-active-target * { visibility: visible !important; }
+  .print-active-target {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 18px !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+  .no-print, .no-print * { display: none !important; visibility: hidden !important; }
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E7DDD3; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #CBD5E1; }
